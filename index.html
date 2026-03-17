@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CELEBRE-OKE - Catálogo Digital</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .glass-card { background: rgba(255, 255, 255, 0.9); backdrop-filter: blur(10px); }
+        .offline-badge { display: none; }
+        body.is-offline .offline-badge { display: block; }
+    </style>
+</head>
+<body class="bg-gray-100 min-h-screen pb-20">
+
+    <header class="bg-gradient-to-r from-pink-600 to-yellow-500 text-white p-4 sticky top-0 z-50 shadow-lg">
+        <h1 class="text-center font-bold text-xl tracking-widest">CELEBRE-OKE</h1>
+        <p class="text-center text-xs opacity-80">Busca Rápida Offline Ativa</p>
+    </header>
+
+    <div class="p-4 space-y-3">
+        <input type="text" id="searchInput" onkeyup="filterSongs()" 
+               placeholder="Buscar por música ou intérprete..." 
+               class="w-full p-4 rounded-xl border-none shadow-md focus:ring-2 focus:ring-pink-500 outline-none text-lg">
+        
+        <div class="flex gap-2 overflow-x-auto pb-2 scrollbar-hide" id="styleFilters">
+            <button onclick="filterStyle('TODOS')" class="bg-white px-4 py-2 rounded-full shadow text-sm font-semibold whitespace-nowrap active:bg-pink-100">Todos</button>
+            <button onclick="filterStyle('SERTANEJO')" class="bg-white px-4 py-2 rounded-full shadow text-sm font-semibold whitespace-nowrap active:bg-pink-100">Sertanejo</button>
+            <button onclick="filterStyle('SAMBA')" class="bg-white px-4 py-2 rounded-full shadow text-sm font-semibold whitespace-nowrap active:bg-pink-100">Samba/Pagode</button>
+            <button onclick="filterStyle('MPB')" class="bg-white px-4 py-2 rounded-full shadow text-sm font-semibold whitespace-nowrap active:bg-pink-100">MPB</button>
+            <button onclick="filterStyle('ROCK')" class="bg-white px-4 py-2 rounded-full shadow text-sm font-semibold whitespace-nowrap active:bg-pink-100">Rock/Pop</button>
+            <button onclick="filterStyle('INTERNACIONAL')" class="bg-white px-4 py-2 rounded-full shadow text-sm font-semibold whitespace-nowrap active:bg-pink-100">Estrangeira</button>
+        </div>
+    </div>
+
+    <main class="px-4 space-y-3" id="songList">
+        </main>
+
+    <nav class="fixed bottom-0 w-full bg-white border-t flex justify-around p-3 shadow-2xl">
+        <button class="text-pink-600 flex flex-col items-center">
+            <span>🔍</span><span class="text-xs">Busca</span>
+        </button>
+        <button onclick="window.location.reload()" class="text-gray-400 flex flex-col items-center">
+            <span>🔄</span><span class="text-xs">Atualizar</span>
+        </button>
+    </nav>
+
+    <script>
+        // Amostra de dados extraídos do seu PDF de 2024
+        const songs = [
+            { cod: "17169", cantor: "Aviões do Forró", titulo: "Tô Limpando Você da Minha Vida", genero: "SERTANEJO" },
+            { cod: "17474", cantor: "Almir Guineto", titulo: "Caxambu", genero: "SAMBA" },
+            { cod: "17473", cantor: "Henrique e Juliano", titulo: "Acordo", genero: "SERTANEJO" },
+            { cod: "3455", cantor: "Chico Buarque", titulo: "Apesar de Você", genero: "MPB" },
+            { cod: "6337", cantor: "O Rappa", titulo: "Minha Alma", genero: "ROCK" },
+            { cod: "20421", cantor: "Alanis Morissette", titulo: "Hands Clean", genero: "INTERNACIONAL" },
+            { cod: "6246", cantor: "Alcione", titulo: "A Loba", genero: "SAMBA" },
+            { cod: "16157", cantor: "Ana Vilela", titulo: "Trem-Bala", genero: "MPB" }
+        ];
+
+        function renderSongs(data) {
+            const list = document.getElementById('songList');
+            list.innerHTML = data.map(song => `
+                <div class="glass-card p-4 rounded-2xl shadow-sm border-l-4 border-pink-500 flex justify-between items-center animate-fade-in">
+                    <div class="flex-1">
+                        <h3 class="font-bold text-gray-800 uppercase text-sm">${song.titulo}</h3>
+                        <p class="text-gray-500 text-xs">${song.cantor}</p>
+                    </div>
+                    <div class="text-right">
+                        <span class="bg-pink-100 text-pink-700 font-black px-3 py-1 rounded-lg text-lg">${song.cod}</span>
+                        <p class="text-[10px] text-gray-400 mt-1 uppercase font-bold">${song.genero}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function filterSongs() {
+            const term = document.getElementById('searchInput').value.toLowerCase();
+            const filtered = songs.filter(s => 
+                s.titulo.toLowerCase().includes(term) || 
+                s.cantor.toLowerCase().includes(term)
+            );
+            renderSongs(filtered);
+        }
+
+        function filterStyle(style) {
+            if(style === 'TODOS') return renderSongs(songs);
+            const filtered = songs.filter(s => s.genero === style);
+            renderSongs(filtered);
+        }
+
+        // Inicialização
+        renderSongs(songs);
+    </script>
+</body>
+</html>
